@@ -4,6 +4,8 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/widgets/app_navigation_bar.dart';
 import '../../book/ui/book_screen.dart';
+import '../../camera/ui/camera_screen.dart';
+import '../../camera/ui/captured_photo_screen.dart';
 import 'home_screen.dart';
 
 /// Kerangka aplikasi: navigasi bawah lima tab (K-035) dan halaman per tab.
@@ -32,9 +34,17 @@ class _AppShellState extends State<AppShell> {
     if (tab == AppTab.camera) {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => const ComingSoonScreen(
-            title: 'Potret',
-            body: 'Kamera berbodi dan potong otomatis dibangun di Fase 2.',
+          builder: (cameraContext) => CameraScreen(
+            onCaptured: (path, camera) => Navigator.of(cameraContext).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    CapturedPhotoScreen(photoPath: path, camera: camera),
+              ),
+            ),
+            onOpenBook: () {
+              Navigator.of(cameraContext).pop();
+              _select(AppTab.book);
+            },
           ),
         ),
       );

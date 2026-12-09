@@ -759,3 +759,25 @@
   - `data/cameras.json` dan skemanya mendapat `layout`, `shelfImage`, `effectName`; `cek-hq` memeriksa file aset kamera gratis dan ilustrasi etalase.
   - Kartu Kamera berbodi membaca `layout.json`, menerapkan LUT dan butir lewat shader, dan mengukur pratinjau ≥ 30 fps di Infinix Hot 11 Play.
   - Suara rana menunggu kartu Rekam suara.
+
+### K-045 · Kamera berbodi: Event agregat, pengaturan lokal, izin, dan suara rana sementara
+- **Tanggal**: 9 Des 2026
+- **Keputusan**:
+  - **`Event`** disimpan sebagai hitungan agregat: `name`, `itemId`, `day` (`yyyy-MM-dd`), `count`; tanpa id pengguna dan tanpa jam. Nama peristiwa berupa daftar tertutup di kode; yang pertama `cameraNotifyInterest` ("Kabari saya", K-034). Disimpan di drift dulu (Supabase ditahan).
+  - **Pengaturan lokal** (`local_settings`, kunci–nilai, tidak tersinkron) menyimpan kamera terakhir dipakai.
+  - **Izin**: aplikasi hanya meminta `CAMERA`. `RECORD_AUDIO`, `WRITE_EXTERNAL_STORAGE`, dan `READ_EXTERNAL_STORAGE` yang dibawa paket `camera` dibuang di manifest; pratinjau dibuat tanpa audio. iOS hanya `NSCameraUsageDescription`.
+  - **Foto dari rana** disimpan di folder sementara aplikasi dan dihapus bila tidak dijadikan temuan. Sampai kartu Hapus latar selesai, rana membuka layar sementara yang menampilkan foto lalu menghapusnya saat ditutup.
+  - **Suara rana** 4 kamera gratis sementara disintesis sendiri (`app/tool/make_shutter_sounds.py`, K-030), tercatat di `data/sounds.json`; diganti rekaman di kartu Rekam suara.
+  - **Efek**: LUT dan butir lewat `ImageFilter.shader` bila Impeller tersedia; selain itu perkiraan matriks warna tanpa butir. Butir berganti ±15 kali per detik.
+- **Alasan**:
+  - Hitungan per hari tanpa id dan jam tetap menjawab "kamera mana yang diminati" tanpa membuka pola pemakaian per orang (K-017, PP 17/2025 Ps. 19).
+  - Izin yang tidak dipakai tetap harus dideklarasikan di Play Data safety dan membuat pengguna curiga.
+  - Kamera bisa dicoba di perangkat sekarang tanpa menunggu rekaman suara dan hapus latar.
+  - Diputuskan atas wewenang yang diberikan pemilik (20 Nov 2026: "lakukan sesuai rekomendasi").
+- **Ditolak**:
+  - Mencatat setiap ketukan dengan waktu: lebih dari yang dibutuhkan.
+  - `shared_preferences` untuk kamera terpilih: menambah paket, padahal drift sudah ada.
+- **Konsekuensi**:
+  - Skema drift versi 2 (tabel `events`, `local_settings`), dengan migrasi dari versi 1 yang diuji.
+  - Pengukuran pratinjau ≥ 30 fps di Infinix Hot 11 Play dilakukan pemilik dengan APK profile.
+  - Glosarium: field `Event` ditetapkan.

@@ -53,6 +53,7 @@ lib/
 flutter analyze                 # wajib "No issues found"
 flutter test
 flutter test --update-goldens   # setelah perubahan rupa yang disengaja; periksa PNG-nya
+flutter test --enable-impeller test/features/camera/lut_shader_test.dart   # shader LUT asli
 flutter build apk --profile     # APK untuk ukur frame time
 flutter build apk --profile --dart-define=DEMO_DATA=true   # dengan 13 temuan contoh
 dart run build_runner build     # setelah mengubah tabel drift (lib/data/local/)

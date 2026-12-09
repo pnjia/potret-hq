@@ -1,4 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Kamera untuk memotret temuan (spesifikasi §4.2). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Paket camera menambahkan izin ini, tetapi aplikasi hanya memotret
+         tanpa merekam: dibuang supaya tidak ada akses mikrofon atau
+         penyimpanan bersama (deklarasi data Play, K-017). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- Tersirat dari WRITE_EXTERNAL_STORAGE di atas; foto disimpan di folder aplikasi. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <application
         android:label="Kliping Kota"
         android:name="${applicationName}"

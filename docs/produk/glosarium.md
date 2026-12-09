@@ -2,7 +2,7 @@
 
 > Sumber tunggal istilah proyek potret. Dipakai di dokumen, kode, Trello, dan semua sub-agen.
 > Asal: §3 `spesifikasi-sistem-v1.md` (dipindah utuh). Aturan penamaan identifier: K-014.
-> Terakhir diverifikasi: 26 Nov 2026 (field aset kamera K-044; nilai motif selotip, kertas latar, dan set hiasan K-043; istilah kartu share K-032, etalase, paket tema, dan Pas Kolektor K-034, kolom editor K-037, julukan K-038 ditambah; pemetaan field disesuaikan dengan K-017 s/d K-020, K-024, K-028, K-034).
+> Terakhir diverifikasi: 9 Des 2026 (field `Event` K-045; field aset kamera K-044; nilai motif selotip, kertas latar, dan set hiasan K-043; istilah kartu share K-032, etalase, paket tema, dan Pas Kolektor K-034, kolom editor K-037, julukan K-038 ditambah; pemetaan field disesuaikan dengan K-017 s/d K-020, K-024, K-028, K-034).
 
 ## 1. Istilah inti (dari spesifikasi v1, tidak diubah)
 
@@ -88,7 +88,8 @@ Nama di spesifikasi §5 tetap sah sebagai deskripsi. Kode dan JSON memakai kolom
 | `Camera` | id, nama, lut, overlay, suara, sku?, gratis, terkunci | `id`, `name`, `lut`, `overlay`, `layout`, `shutterSound`, `shelfImage`, `effectName?`, `sku?`, `isFree`, `isLocked`, `isListed` (K-034, K-044) | `id`, `name`, `lut`, `overlay`, `layout`, `shutter_sound`, `shelf_image`, `effect_name`, `sku`, `is_free`, `is_locked`, `is_listed` |
 | `Entitlement` | user_id, item_id, sumber | `userId`, `itemId`, `source` | `user_id`, `item_id`, `source` |
 | `Follow` | follower_id, followee_id, status (menunggu/disetujui) | `followerId`, `followeeId`, `status` (`pending`/`approved`) | `follower_id`, `followee_id`, `status` |
-| `Mission`, `MissionProgress`, `Badge`, `UserBadge`, `Report`, `Block`, `Event` | belum dirinci | ditetapkan saat skemanya dibuat; `Event` tanpa `userId` (K-017) | ditetapkan saat skemanya dibuat |
+| `Event` | peristiwa agregat | `name`, `itemId`, `day` (`yyyy-MM-dd`), `count`; tanpa `userId` dan tanpa jam (K-017, K-045) | `name`, `item_id`, `day`, `count` |
+| `Mission`, `MissionProgress`, `Badge`, `UserBadge`, `Report`, `Block` | belum dirinci | ditetapkan saat skemanya dibuat | ditetapkan saat skemanya dibuat |
 
 Catatan: `order` adalah kata kunci SQL, jadi di Postgres ditulis `sort_order`.
 

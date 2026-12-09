@@ -1,8 +1,8 @@
 {
   "$schema": "./schema/sounds.schema.json",
   "meta": {
-    "verifiedAt": "2026-11-18",
-    "note": "Utamakan rekaman sendiri (K-024). Dilarang CC BY, CC BY-NC, dan sumber tanpa lisensi jelas. Suara sintesis sendiri dicatat dengan source 'synth' (K-030). page-turn-placeholder dibuat oleh app/tool/make_page_turn_sound.py (noise berfilter + envelope) untuk prototipe K-012; ganti dengan rekaman foley sebelum rilis."
+    "verifiedAt": "2026-12-09",
+    "note": "Utamakan rekaman sendiri (K-024). Dilarang CC BY, CC BY-NC, dan sumber tanpa lisensi jelas. Suara sintesis sendiri dicatat dengan source 'synth' (K-030). page-turn-placeholder dibuat oleh app/tool/make_page_turn_sound.py (noise berfilter + envelope) untuk prototipe K-012; ganti dengan rekaman foley sebelum rilis. Suara rana 4 kamera gratis juga placeholder sintesis (app/tool/make_shutter_sounds.py); ganti dengan rekaman sendiri di kartu Rekam suara."
   },
   "sounds": [
     {
@@ -14,6 +14,46 @@
       "url": null,
       "author": "pemilik (sintesis skrip)",
       "addedAt": "2026-11-18"
+    },
+    {
+      "id": "shutter-saku-35-placeholder",
+      "file": "assets/cameras/saku-35/shutter.wav",
+      "use": "shutter",
+      "source": "synth",
+      "license": "own",
+      "url": null,
+      "author": "pemilik (sintesis skrip app/tool/make_shutter_sounds.py)",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "shutter-kotak-pos-placeholder",
+      "file": "assets/cameras/kotak-pos/shutter.wav",
+      "use": "shutter",
+      "source": "synth",
+      "license": "own",
+      "url": null,
+      "author": "pemilik (sintesis skrip app/tool/make_shutter_sounds.py)",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "shutter-koran-placeholder",
+      "file": "assets/cameras/koran/shutter.wav",
+      "use": "shutter",
+      "source": "synth",
+      "license": "own",
+      "url": null,
+      "author": "pemilik (sintesis skrip app/tool/make_shutter_sounds.py)",
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "shutter-pagi-placeholder",
+      "file": "assets/cameras/pagi/shutter.wav",
+      "use": "shutter",
+      "source": "synth",
+      "license": "own",
+      "url": null,
+      "author": "pemilik (sintesis skrip app/tool/make_shutter_sounds.py)",
+      "addedAt": "2026-12-09"
     }
   ]
 }

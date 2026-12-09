@@ -115,3 +115,32 @@ class Placements extends Table {
   @override
   Set<Column> get primaryKey => {findingId};
 }
+
+/// Peristiwa agregat (`Event`, K-017): hanya hitungan per nama, item, dan hari.
+/// Tanpa id pengguna, tanpa jam, tanpa isi lain, jadi tidak bisa dipakai untuk
+/// pemrofilan. Contoh: minat "Kabari saya" untuk kamera terkunci (K-034).
+@DataClassName('EventCount')
+class Events extends Table {
+  TextColumn get name => text()();
+
+  /// Id barang yang bersangkutan (mis. id kamera); string kosong bila tidak ada.
+  TextColumn get itemId => text().withDefault(const Constant(''))();
+
+  /// Tanggal lokal `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  IntColumn get count => integer().withDefault(const Constant(1))();
+
+  @override
+  Set<Column> get primaryKey => {name, itemId, day};
+}
+
+/// Pengaturan lokal perangkat (mis. kamera terakhir dipakai). Tidak
+/// tersinkron.
+@DataClassName('LocalSetting')
+class LocalSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}

@@ -25,6 +25,13 @@ enum AppIconGlyph {
   // Kecil.
   check,
   chevronDown,
+  chevronLeft,
+  // Kamera.
+  close,
+  flash,
+  flashOff,
+  timer,
+  flip,
 }
 
 class _Stroke {
@@ -97,6 +104,21 @@ final Map<AppIconGlyph, List<_Stroke>> _glyphs = {
   AppIconGlyph.other: const [_Stroke('M4 4h16v16H4z', dashed: true)],
   AppIconGlyph.check: const [_Stroke('M5 12.5l4.5 4.5L19 7.5')],
   AppIconGlyph.chevronDown: const [_Stroke('M6 9l6 6 6-6')],
+  AppIconGlyph.chevronLeft: const [_Stroke('M15 5l-7 7 7 7')],
+  AppIconGlyph.close: const [_Stroke('M6 6l12 12M18 6L6 18')],
+  AppIconGlyph.flash: const [_Stroke('M13 2L5 13h6l-1 9 8-12h-6l1-8z')],
+  AppIconGlyph.flashOff: const [
+    _Stroke('M13 2L5 13h6l-1 9 8-12h-6l1-8z'),
+    _Stroke('M3 3l18 18'),
+  ],
+  AppIconGlyph.timer: [
+    _Stroke(_circle(12, 13.5, 7.5)),
+    const _Stroke('M12 13.5V9.5M9.5 2.5h5M18.5 6.5l1.5-1.5'),
+  ],
+  AppIconGlyph.flip: const [
+    _Stroke('M4.5 11a7.5 7.5 0 0 1 13.4-4.4M18.5 3v4h-4'),
+    _Stroke('M19.5 13a7.5 7.5 0 0 1-13.4 4.4M5.5 21v-4h4'),
+  ],
 };
 
 final Map<AppIconGlyph, List<(Path, _Stroke)>> _parsed = {};

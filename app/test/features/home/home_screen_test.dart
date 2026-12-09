@@ -15,15 +15,20 @@ import 'package:potret/data/providers.dart';
 import 'package:potret/features/book/state/book_providers.dart';
 import 'package:potret/features/book/state/page_turn_sound.dart';
 import 'package:potret/features/book/ui/book_screen.dart';
+import 'package:potret/features/camera/state/camera_providers.dart';
+import 'package:potret/features/camera/ui/camera_screen.dart';
 import 'package:potret/features/home/ui/app_shell.dart';
 import 'package:potret/features/home/ui/home_screen.dart';
 
+import '../../support/fake_camera_feed.dart';
 import '../../support/golden_support.dart';
 import '../../support/test_database.dart';
 
 Widget _app(AppDatabase db) => ProviderScope(
   overrides: [
     appDatabaseProvider.overrideWithValue(db),
+    cameraFeedFactoryProvider.overrideWithValue(FakeCameraFeed.new),
+    shutterSoundProvider.overrideWithValue(SilentShutterSound()),
     // Tes tidak memuat shader atau plugin audio buku.
     bookAssetsProvider.overrideWith((ref) => Completer<BookAssets>().future),
     pageTurnSoundProvider.overrideWith((ref) => SilentPageTurnSound()),
@@ -96,19 +101,19 @@ void main() {
     });
   }
 
-  testWidgets('karcis Potret membuka layar kamera sementara', (tester) async {
+  testWidgets('karcis Potret membuka kamera berbodi; Tutup kembali', (
+    tester,
+  ) async {
     setSurface(tester, 360, 800);
     await tester.pumpWidget(_app(await _seeded(tester)));
     await _settle(tester);
     await tester.tap(find.bySemanticsLabel(RegExp('^Potret sekarang')));
+    await _settle(tester, until: find.bySemanticsLabel('Kamera Saku 35'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Kamera berbodi dan potong otomatis dibangun di Fase 2.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.bySemanticsLabel('Kembali'));
+    expect(find.byType(CameraScreen), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Tutup kamera'));
     await tester.pumpAndSettle();
-    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(HomeScreen).hitTestable(), findsOneWidget);
     await unmountApp(tester);
   });
 

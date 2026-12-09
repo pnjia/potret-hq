@@ -1,7 +1,7 @@
 # Teknis: kamera dan temuan
 
 > Area agen `kamera-cutout`. Fakta di bagian 1 diambil dari spesifikasi v1 dan riset 16 Nov 2026.
-> Terakhir diverifikasi: 26 Nov 2026 (format aset kamera K-044). Cek ulang status paket sebelum dipasang (riset bisa usang).
+> Terakhir diverifikasi: 9 Des 2026 (kamera berbodi K-045). Cek ulang status paket sebelum dipasang (riset bisa usang).
 
 ## 1. Yang sudah terkunci
 
@@ -30,6 +30,12 @@
   - `lut.png` LUT 64³ dalam 512×512 (8×8 petak; petak ke-b = biru b, x = merah, y = hijau);
   - `shelf.png` ilustrasi etalase 640×440.
   Dibuat ulang dengan `node tool/render_camera_art.cjs` lalu `python3 tool/make_camera_assets.py` dari `app/`; sumber di `app/tool/camera_src/`.
+- **Kamera berbodi** (K-045), `app/lib/features/camera/`:
+  - `CameraFeed` membungkus paket `camera` 0.12 (CameraX/AVFoundation), tanpa audio; tes memakai umpan palsu.
+  - `LayoutMapping` memetakan `layout.json` ke layar: lebar diskalakan, selisih tinggi diserap `stretchBand`; layar jauh lebih pendek diperkecil dan ditengahkan.
+  - Overlay digambar tiga potong (atas, pita regang, bawah); semua tombol widget asli dengan label dan nilai untuk pembaca layar.
+  - `shaders/camera_lut.frag` lewat `ImageFilter.shader` (Impeller): LUT 64³ dengan interpolasi antarpetak biru dan butir; di OpenGLES sumbu y dibalik. Diuji terhadap LUT di CPU dengan `flutter test --enable-impeller test/features/camera/lut_shader_test.dart` (backend tes bukan OpenGLES, jadi pembalikan y di OpenGLES baru terbukti di perangkat). Tanpa Impeller: matriks warna.
+  - Etalase (`CameraShelfScreen`): 4 kamera gratis, 3 terkunci di balik kaca buram dengan "Kabari saya" (`Event` agregat).
 - **Status `native_cutout`** (riset 17 Nov): 0.4.0 (30 Sep 2026), satu perawat. ML Kit Subject Segmentation masih beta dan butuh API 24+. Risiko ini tetap di bawah K-010.
 
 ## 3. Belum ditetapkan

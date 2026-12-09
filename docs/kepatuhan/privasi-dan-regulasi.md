@@ -1,7 +1,7 @@
 # Privasi dan regulasi
 
 > Area agen `penasihat-privasi` (pembantu, tidak memblokir). Bukan nasihat hukum resmi: periksakan ke konsultan hukum sebelum rilis.
-> Terakhir diverifikasi: 18 Nov 2026. Untuk PP 17/2025, Permenkomdigi 9/2026, Kepmenkomdigi 140 dan 142/2026, serta UU PDP, verifikasi dilakukan dari **teks asli** (JDIH Komdigi, JDIH Kemenkeu). Rincian pasal, URL, dan tafsiran ada di `docs/riset/2026-11-17-usia-pp-tunas-uu-pdp.md`. Pada 18 Nov, PP Ps. 17–19 beserta penjelasan Ps. 9–19, dan UU PDP Ps. 1–21, 34 beserta penjelasan Ps. 9–21, dibaca ulang dari teks asli untuk kartu share. Pedoman App Store (3.1.2(a), 3.2.2(x), 5.1.1(v), 5.1.2(iii)/(v)) dan kebijakan Spam Google Play juga dibaca dari sumber asli (`docs/riset/2026-11-18-tinjauan-privasi-kartu-share.md`). Baris toko lainnya (hapus akun, Sign in with Apple, konten pengguna) **belum** dicek ke pedoman asli. Cek ulang sebelum rilis (spesifikasi §7).
+> Terakhir diverifikasi: 9 Des 2026 (baris Event dan foto kamera, K-045). Sebelumnya 18 Nov 2026. Untuk PP 17/2025, Permenkomdigi 9/2026, Kepmenkomdigi 140 dan 142/2026, serta UU PDP, verifikasi dilakukan dari **teks asli** (JDIH Komdigi, JDIH Kemenkeu). Rincian pasal, URL, dan tafsiran ada di `docs/riset/2026-11-17-usia-pp-tunas-uu-pdp.md`. Pada 18 Nov, PP Ps. 17–19 beserta penjelasan Ps. 9–19, dan UU PDP Ps. 1–21, 34 beserta penjelasan Ps. 9–21, dibaca ulang dari teks asli untuk kartu share. Pedoman App Store (3.1.2(a), 3.2.2(x), 5.1.1(v), 5.1.2(iii)/(v)) dan kebijakan Spam Google Play juga dibaca dari sumber asli (`docs/riset/2026-11-18-tinjauan-privasi-kartu-share.md`). Baris toko lainnya (hapus akun, Sign in with Apple, konten pengguna) **belum** dicek ke pedoman asli. Cek ulang sebelum rilis (spesifikasi §7).
 
 ## 0. Keputusan yang berlaku
 
@@ -53,7 +53,8 @@ Label: **terbukti** = tertulis di teks sumber; **dugaan** = tafsiran penasihat. 
 | Nama kota temuan | Lokal + Supabase | Tidak pernah koordinat |
 | Cutout, thumbnail | Supabase Storage | Foto asli tidak diunggah. Untuk pengguna Anak, informasi visual termasuk Data Pribadi Anak (penjelasan PP Ps. 9 ayat (5)) |
 | Path foto asli | Hanya lokal (K-019) | – |
-| Event (ketukan kamera terkunci, metrik dasar) | Supabase | Agregat tanpa id pengguna untuk semua pengguna (K-017; PP Ps. 19) |
+| Event (ketukan kamera terkunci, metrik dasar) | Lokal (drift), nanti Supabase | Agregat tanpa id pengguna untuk semua pengguna (K-017; PP Ps. 19). Bentuk: hitungan per nama, item, dan hari; tanpa jam (K-045) |
+| Foto dari kamera sebelum jadi temuan | Hanya lokal, folder sementara aplikasi | Dihapus bila tidak dijadikan temuan. Izin Android hanya `CAMERA`; izin mikrofon dan penyimpanan bersama yang dibawa paket `camera` dibuang dari manifest (K-045) |
 
 ## 3. Celah yang perlu dirumuskan
 
